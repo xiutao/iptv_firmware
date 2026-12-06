@@ -24,3 +24,22 @@
 - 電源鍵：關機。要再看，斷電後重新上電。
 
 畫面上會顯示正在輸入的數字，以及換台後的台號。這些都已經在映像裡，刷完不用再裝別的包。
+
+## 更換頻道表
+
+頻道表在板上的 `/etc/iptv/channels.m3u`，這張卡的根目錄可寫，換表不用重刷。台號是清單裡 `rtp://` 或 `udp://` 位址的順序，不是 `tvg-id`。其它行會被略過。
+
+板上沒有 SSH。把新的 `channels.m3u` 放在 FAT32 USB 隨身碟根目錄，從串口執行（先用 `cat /proc/partitions` 確認 USB 是 `/dev/sda1`）：
+
+```sh
+mkdir -p /mnt/iptv-usb
+mount -t vfat -o ro /dev/sda1 /mnt/iptv-usb
+/etc/init.d/S99iptv stop
+cp /mnt/iptv-usb/channels.m3u /etc/iptv/channels.m3u.new
+chmod 644 /etc/iptv/channels.m3u.new
+mv /etc/iptv/channels.m3u.new /etc/iptv/channels.m3u
+/etc/init.d/S99iptv start
+umount /mnt/iptv-usb
+```
+
+遙控器啟動時就把台數記住了，所以要先停再換、換完再啟動。只覆蓋檔案而不重啟的話，CH+ / CH- 和數字鍵仍按舊的台數計算。
