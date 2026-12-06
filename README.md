@@ -1,6 +1,6 @@
 # Firefly ROC-RK3576-PC 有線 IPTV SD 卡映像
 
-給 **Firefly ROC-RK3576-PC** 用的整卡映像。本倉庫只有這一個壓縮檔：
+給 **Firefly ROC-RK3576-PC** 用的整卡映像。映像是這一個壓縮檔：
 
 `firefly-rk3576-iptv-sd-v4.rar`
 
@@ -20,7 +20,13 @@
 
 ## 遙控器
 
-中國聯通這支遙控器，紅外接收頭是 HX1838B。接收頭的 VCC 接 5 V 或 3.3 V 都可以，三根線接到板子 J1，訊號是 GPIO：
+中國聯通這支遙控器，紅外接收頭是 HX1838B。
+
+![中國聯通遙控器](images/remote.png)
+
+![HX1838B 紅外接收頭](images/hx1838b.png)
+
+接收頭的 VCC 接 5 V 或 3.3 V 都可以，三根線接到板子 J1，訊號是 GPIO：
 
 | 接收頭 | 板子 J1 |
 |---|---|
